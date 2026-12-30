@@ -45,7 +45,7 @@ main{padding-bottom:60px}
 {
   const $ = i => document.getElementById(i), list = $("list"), get = $("get"), one = $("one"), all = $("all"), msg = $("msg");
   let busy = false;
-  const blobs = {}, load = f => blobs[f] ??= fetch(f).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); }).catch(e => { delete blobs[f]; throw e; });
+  const blobs = {}, ver = {}, url = f => f + "?v=" + (ver[f] || 1), load = f => blobs[f] ??= fetch(url(f)).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); }).catch(e => { delete blobs[f]; throw e; });
   const boxes = () => [...list.querySelectorAll("input")];
   const picked = () => boxes().filter(b => b.checked).map(b => b.value);
   const draw = () => {
@@ -56,12 +56,13 @@ main{padding-bottom:60px}
     all.textContent = n && n === boxes().length ? "선택 해제" : "모두 선택";
     picked().forEach(f => load(f).catch(() => {}));
   };
-  // cards.json: [{date, title, file}] 새 카드가 위로 오게 적습니다.
-  fetch("cards.json").then(r => r.json()).then(cards => {
+  // cards.json: [{date, title, file, v}] 새 카드가 위로 오게 적습니다. 올린 그림을 고치면 v 숫자를 올립니다.
+  fetch("cards.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.json()).then(cards => {
     list.textContent = "";
     let day = "", grid;
     const newest = cards.length ? cards[0].date : "";
     for (const c of cards) {
+      ver[c.file] = c.v;
       if (c.date !== day) {
         day = c.date;
         const h = document.createElement("h2"), [y, m, d] = day.split("-").map(Number);
@@ -70,7 +71,7 @@ main{padding-bottom:60px}
       }
       const l = document.createElement("label"), b = document.createElement("input"), i = document.createElement("img"), s = document.createElement("span"), w = document.createElement("div");
       l.className = "c"; b.type = "checkbox"; b.value = c.file; b.checked = c.date === newest;
-      i.src = c.file; i.alt = ""; i.loading = "lazy"; s.textContent = c.title;
+      i.src = url(c.file); i.alt = ""; i.loading = "lazy"; s.textContent = c.title;
       w.append(b, s); l.append(i, w); grid.append(l);
     }
     draw();
