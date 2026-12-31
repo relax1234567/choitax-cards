@@ -1,6 +1,12 @@
 [
  {
   "date": "2026-12-31",
+  "title": "세무: 2026년 자기주식 처분손익 선택 적용",
+  "file": "2026-12-31-3-treasury-stock-election.png",
+  "for": "법인"
+ },
+ {
+  "date": "2026-12-31",
   "title": "세무: 자기주식 매입대가 배당 과세",
   "file": "2026-12-31-1-treasury-stock-dividend.png",
   "for": "법인"
