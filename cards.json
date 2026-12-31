@@ -1,5 +1,17 @@
 [
  {
+  "date": "2026-12-31",
+  "title": "세무: 자기주식 매입대가 배당 과세",
+  "file": "2026-12-31-1-treasury-stock-dividend.png",
+  "for": "법인"
+ },
+ {
+  "date": "2026-12-31",
+  "title": "지원금: 소상공인 고용보험료 50~80% 지원",
+  "file": "2026-12-31-2-employment-insurance-support.png",
+  "for": "개인"
+ },
+ {
   "date": "2026-12-30",
   "title": "세무: 개인사업자 신용카드 매출 세액공제 우대 연장",
   "file": "2026-12-30-9-card-sales-credit.png",
